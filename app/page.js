@@ -379,9 +379,16 @@ export default function MultiUavSwarmPage() {
             <div style={{ color: "#94a3b8", marginTop: "4px" }}>
               Alt: {d.z.toFixed(1)}m · Dist: {d.distanceTraveled.toFixed(1)}m
             </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
+        </div>
+    ))}
+   </div>
+      );
 }
+   
+     
+
+
+
+
+
+
