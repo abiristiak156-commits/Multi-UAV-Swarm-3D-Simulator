@@ -386,6 +386,6 @@ export default function MultiUavSwarmPage() {
       </div>
     </section>
     </div>
-  </div>
+  </main>
   );
 }
