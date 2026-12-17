@@ -326,7 +326,10 @@ export default function MultiUavSwarmPage() {
           />
         </g>
       );
-    })} 
+    })}
+
+      {/* Drone Projections & Altitude Drop Lines */}
+      {drones.map((d) => {
         const pos = projectIso(d.x, d.y, d.z, yawDeg);
         const ground = projectIso(d.x, d.y, 0, yawDeg);
         const goalPos = projectIso(d.goal.x, d.goal.y, d.goal.z, yawDeg);
@@ -338,8 +341,8 @@ export default function MultiUavSwarmPage() {
           .join(" ");
 
         return (
-          <g key={d.id}> 
-      <path
+          <g key={d.id}>
+            <path
         d={`M ${pos.sx} ${pos.sy} L ${ground.sx} ${ground.sy}`}
         stroke={d.color}
         strokeOpacity={0.28}
