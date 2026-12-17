@@ -350,8 +350,6 @@ export default function MultiUavSwarmPage() {
       );
       })}
       </svg>
-      </section>
-
       {/* Drone Telemetry Cards (Outside the <svg>) */}
       <div
         style={{
@@ -382,11 +380,12 @@ export default function MultiUavSwarmPage() {
               Alt: {d.z.toFixed(1)}m · Dist: {Math.hypot(d.goal.x - d.x, d.goal.y - d.y, d.goal.z - d.z).toFixed(1)}m
             </div>
           </div>
-        ))}
+      ))}
       </div>
-    </div>
+    </section>
+  </div>
   );
-}  
+}
      
 
 
