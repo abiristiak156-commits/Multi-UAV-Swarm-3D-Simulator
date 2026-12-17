@@ -287,11 +287,11 @@ export default function MultiUavSwarmPage() {
               </g>
             );
           })}
-          {/* 3D Cylindrical Obstacles */}
-  const top = projectIso(obs.x, obs.y, obs.height, yawDeg);
-  const rPx = obs.radius * 3.2;
-
-  return (
+           {/* 3D Cylindrical Obstacles */}
+           {DEFAULT_OBSTACLES.map((obs, idx) => {
+               const base = projectIso(obs.x, obs.y, 0, yawDeg);
+               const top = projectIso(obs.x, obs.y, obs.height, yawDeg);
+               const rPx = obs.radius * 3.2;
     <g key={obs.id || idx}>
       <ellipse
         cx={base.sx}
