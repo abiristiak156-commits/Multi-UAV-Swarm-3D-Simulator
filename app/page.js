@@ -282,52 +282,52 @@ export default function MultiUavSwarmPage() {
                 <path
                   d={`M ${p3.sx} ${p3.sy} L ${p4.sx} ${p4.sy}`}
                   stroke="#1e293b"
-                  strokeWidth={1}
-                />
-              </g>
-            );
-          })}
-           {DEFAULT_OBSTACLES.map((obs, idx) => {
-               const base = projectIso(obs.x, obs.y, 0, yawDeg);
-               const base = projectIso(obs.x, obs.y, 0, yawDeg);
-               const top = projectIso(obs.x, obs.y, obs.height, yawDeg);
-               const rPx = obs.radius * 3.2;
-    <g key={obs.id || idx}>
-      <ellipse
-        cx={base.sx}
-        cy={base.sy}
-        rx={rPx}
-        ry={rPx * 0.5}
-        fill="#7f1d1d"
-        fillOpacity={0.45}
-        stroke="#ef4444"
-      />
-      <path
-        d={`M ${base.sx - rPx} ${base.sy} L ${top.sx - rPx} ${top.sy}`}
-        stroke="#ef4444"
-        strokeOpacity={0.6}
-      />
-      <path
-        d={`M ${base.sx + rPx} ${base.sy} L ${top.sx + rPx} ${top.sy}`}
-        stroke="#ef4444"
-        strokeOpacity={0.6}
-      />
-      <ellipse
-        cx={top.sx}
-        cy={top.sy}
-        rx={rPx}
-        ry={rPx * 0.5}
-        fill="#991b1b"
-        fillOpacity={0.65}
-        stroke="#f87171"
-      />
-    </g>
-  );
-})}
+                              strokeWidth={1}
+          />
+        </g>
+      );
+    })}
 
-{/* Drone Projections & Altitude Drop Lines */}
-{drones.map((d) => {
-  const pos = projectIso(d.x, d.y, d.z, yawDeg);
+    {/* 3D Cylindrical Obstacles */}
+    {DEFAULT_OBSTACLES.map((obs, idx) => {
+      const base = projectIso(obs.x, obs.y, 0, yawDeg);
+      const top = projectIso(obs.x, obs.y, obs.height, yawDeg);
+      const rPx = obs.radius * 3.2;
+
+      return (
+        <g key={obs.id || idx}>
+          <ellipse
+            cx={base.sx}
+            cy={base.sy}
+            rx={rPx}
+            ry={rPx * 0.5}
+            fill="#7f1d1d"
+            fillOpacity={0.45}
+            stroke="#ef4444"
+          />
+          <path
+            d={`M ${base.sx - rPx} ${base.sy} L ${top.sx - rPx} ${top.sy}`}
+            stroke="#ef4444"
+            strokeOpacity={0.6}
+          />
+          <path
+            d={`M ${base.sx + rPx} ${base.sy} L ${top.sx + rPx} ${top.sy}`}
+            stroke="#ef4444"
+            strokeOpacity={0.6}
+          />
+          <ellipse
+            cx={top.sx}
+            cy={top.sy}
+            rx={rPx}
+            ry={rPx * 0.5}
+            fill="#991b1b"
+            fillOpacity={0.65}
+            stroke="#f87171"
+          />
+        </g>
+      );
+    })}
+    {/* Drone Projections & Altitude Drop Lines */}
   const ground = projectIso(d.x, d.y, 0, yawDeg);
   const goalPos = projectIso(d.goal.x, d.goal.y, d.goal.z, yawDeg);
   const trailPts = d.trail
