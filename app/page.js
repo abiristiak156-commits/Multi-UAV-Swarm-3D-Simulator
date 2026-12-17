@@ -372,16 +372,16 @@ export default function MultiUavSwarmPage() {
     >
       <div style={{ display: "flex", justifyContent: "space-between" }}>
         <strong style={{ color: d.color }}>{d.id}</strong>
-        <span style={{ color: d.arrived ? "#10b981" : "#38bdf8" }}>
-          {d.arrived ? "Arrived" : "En Route"}
-        </span>
-      </div>
-      <div style={{ color: "#94a3b8", marginTop: "4px" }}>
-        Alt: {d.z.toFixed(1)}m · Dist: {d.distanceTraveled.toFixed(1)}m
+      <span style={{ color: d.arrived ? "#10b981" : "#38bdf8" }}>
+                {d.arrived ? "Arrived" : "En Route"}
+              </span>
+            </div>
+            <div style={{ color: "#94a3b8", marginTop: "4px" }}>
+              Alt: {d.z.toFixed(1)}m · Dist: {d.distanceTraveled.toFixed(1)}m
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
-  </div>
   );
 }
