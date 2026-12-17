@@ -347,7 +347,7 @@ export default function MultiUavSwarmPage() {
         strokeDasharray="3 3"
       />
     </g>
-);
+      );
       })}
       </svg>
       </section>
