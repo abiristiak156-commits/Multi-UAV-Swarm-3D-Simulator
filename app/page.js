@@ -347,44 +347,46 @@ export default function MultiUavSwarmPage() {
         strokeDasharray="3 3"
       />
     </g>
-  );
-})}
+);
+      })}
+      </svg>
+      </section>
 
-{/* Drone Telemetry Cards (Outside the <svg> tag) */}
-<div
-  style={{
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-    gap: "8px",
-    marginTop: "12px",
-  }}
->
-  {drones.map((d) => (
-    <div
-      key={d.id}
-      style={{
-        backgroundColor: "#060b14",
-        border: `1px solid ${d.color}55`,
-        borderRadius: "8px",
-        padding: "8px 10px",
-        fontSize: "12px",
-      }}
-    >
-      <div style={{ display: "flex", justifyContent: "space-between" }}>
-        <strong style={{ color: d.color }}>{d.id}</strong>
-      <span style={{ color: d.arrived ? "#10b981" : "#38bdf8" }}>
-                {d.arrived ? "Arrived" : "En Route"}
+      {/* Drone Telemetry Cards (Outside the <svg>) */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+          gap: "8px",
+          marginTop: "12px",
+        }}
+      >
+        {drones.map((d) => (
+          <div
+            key={d.id}
+            style={{
+              backgroundColor: "#060b14",
+              border: `1px solid ${d.color}55`,
+              borderRadius: "8px",
+              padding: "8px 10px",
+              fontSize: "12px",
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <strong style={{ color: d.color }}>{d.id}</strong>
+              <span style={{ color: d.arrived ? "#4ade80" : "#38bdf8" }}>
+                {d.arrived ? "Arrived" : "Active"}
               </span>
             </div>
             <div style={{ color: "#94a3b8", marginTop: "4px" }}>
-              Alt: {d.z.toFixed(1)}m · Dist: {d.distanceTraveled.toFixed(1)}m
+              Alt: {d.z.toFixed(1)}m · Dist: {Math.hypot(d.goal.x - d.x, d.goal.y - d.y, d.goal.z - d.z).toFixed(1)}m
             </div>
-        </div>
-    ))}
-   </div>
-      );
-}
-   
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}  
      
 
 
