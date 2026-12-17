@@ -380,5 +380,6 @@ export default function MultiUavSwarmPage() {
         Alt: {d.z.toFixed(1)}m · Dist: {d.distanceTraveled.toFixed(1)}m
       </div>
     </div>
-  ))}
-</div>
+    </div>
+  );
+}
