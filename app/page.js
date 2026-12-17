@@ -273,21 +273,21 @@ export default function MultiUavSwarmPage() {
               const p3 = projectIso(0, v, 0, yawDeg);
               const p4 = projectIso(100, v, 0, yawDeg);
               return (
-                <g key={v}>
-                  <path
-                    d={`M ${p1.sx} ${p1.sy} L ${p2.sx} ${p2.sy}`}
-                    stroke="#1e293b"
-                    strokeWidth="1"
-                  />
-                  <path
-            d={`M ${p3.sx} ${p3.sy} L ${p4.sx} ${p4.sy}`}
-  stroke="#1e293b"
-  strokeWidth={1}
-/>
-
-{/* 3D Cylindrical Obstacles */}
-{DEFAULT_OBSTACLES.map((obs, idx) => {
-  const base = projectIso(obs.x, obs.y, 0, yawDeg);
+              <g key={v}>
+                <path
+                  d={`M ${p1.sx} ${p1.sy} L ${p2.sx} ${p2.sy}`}
+                  stroke="#1e293b"
+                  strokeWidth="1"
+                />
+                <path
+                  d={`M ${p3.sx} ${p3.sy} L ${p4.sx} ${p4.sy}`}
+                  stroke="#1e293b"
+                  strokeWidth={1}
+                />
+              </g>
+            );
+          })}
+          {/* 3D Cylindrical Obstacles */}
   const top = projectIso(obs.x, obs.y, obs.height, yawDeg);
   const rPx = obs.radius * 3.2;
 
