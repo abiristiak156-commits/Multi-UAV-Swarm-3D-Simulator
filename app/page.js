@@ -280,103 +280,105 @@ export default function MultiUavSwarmPage() {
                     strokeWidth="1"
                   />
                   <path
-             d={M ${p3.sx} ${p3.sy} L ${p4.sx} ${p4.sy}}
-stroke="#1e293b"
-strokeWidth="1"
+            d={`M ${p3.sx} ${p3.sy} L ${p4.sx} ${p4.sy}`}
+  stroke="#1e293b"
+  strokeWidth={1}
 />
 
-);
-})}
-{DEFAULT_OBSTACLES.map((obs) => {
-const base = projectIso(obs.x, obs.y, 0, yawDeg);
-const top = projectIso(obs.x, obs.y, obs.height, yawDeg);
-const rPx = obs.radius * 3.2;
-return (
+{/* 3D Cylindrical Obstacles */}
+{DEFAULT_OBSTACLES.map((obs, idx) => {
+  const base = projectIso(obs.x, obs.y, 0, yawDeg);
+  const top = projectIso(obs.x, obs.y, obs.height, yawDeg);
+  const rPx = obs.radius * 3.2;
 
-<ellipse
-cx={base.sx}
-cy={base.sy}
-rx={rPx}
-ry={rPx * 0.5}
-fill="#7f1d1d"
-fillOpacity="0.45"
-stroke="#ef4444"
-/>
-<path
-d={M ${base.sx - rPx} ${base.sy} L ${top.sx - rPx} ${top.sy}}
-stroke="#ef4444"
-strokeOpacity="0.6"
-/>
-<path
-d={M ${base.sx + rPx} ${base.sy} L ${top.sx + rPx} ${top.sy}}
-stroke="#ef4444"
-strokeOpacity="0.6"
-/>
-<ellipse
-cx={top.sx}
-cy={top.sy}
-rx={rPx}
-ry={rPx * 0.5}
-fill="#991b1b"
-fillOpacity="0.65"
-stroke="#f87171"
-/>
-);
+  return (
+    <g key={obs.id || idx}>
+      <ellipse
+        cx={base.sx}
+        cy={base.sy}
+        rx={rPx}
+        ry={rPx * 0.5}
+        fill="#7f1d1d"
+        fillOpacity={0.45}
+        stroke="#ef4444"
+      />
+      <path
+        d={`M ${base.sx - rPx} ${base.sy} L ${top.sx - rPx} ${top.sy}`}
+        stroke="#ef4444"
+        strokeOpacity={0.6}
+      />
+      <path
+        d={`M ${base.sx + rPx} ${base.sy} L ${top.sx + rPx} ${top.sy}`}
+        stroke="#ef4444"
+        strokeOpacity={0.6}
+      />
+      <ellipse
+        cx={top.sx}
+        cy={top.sy}
+        rx={rPx}
+        ry={rPx * 0.5}
+        fill="#991b1b"
+        fillOpacity={0.65}
+        stroke="#f87171"
+      />
+    </g>
+  );
 })}
+
+{/* Drone Projections & Altitude Drop Lines */}
 {drones.map((d) => {
-const pos = projectIso(d.x, d.y, d.z, yawDeg);
-const ground = projectIso(d.x, d.y, 0, yawDeg);
-const goalPos = projectIso(d.goal.x, d.goal.y, d.goal.z, yawDeg);
-const trailPts = d.trail
-.map((pt) => {
-const p = projectIso(pt.x, pt.y, pt.z, yawDeg);
-return ${p.sx},${p.sy};
-})
-.join(" ");
-return (
+  const pos = projectIso(d.x, d.y, d.z, yawDeg);
+  const ground = projectIso(d.x, d.y, 0, yawDeg);
+  const goalPos = projectIso(d.goal.x, d.goal.y, d.goal.z, yawDeg);
+  const trailPts = d.trail
+    .map((pt) => {
+      const p = projectIso(pt.x, pt.y, pt.z, yawDeg);
+      return `${p.sx},${p.sy}`;
+    })
+    .join(" ");
 
-<path
-d={M ${pos.sx} ${pos.sy} L ${ground.sx} ${ground.sy}}
-stroke={d.color}
-strokeOpacity="0.28"
-strokeDasharray="3,3"
-/>
-
-
-);
+  return (
+    <g key={d.id}>
+      {/* Optional Trail & Goal rendering can go here using trailPts & goalPos */}
+      <path
+        d={`M ${pos.sx} ${pos.sy} L ${ground.sx} ${ground.sy}`}
+        stroke={d.color}
+        strokeOpacity={0.28}
+        strokeDasharray="3 3"
+      />
+    </g>
+  );
 })}
+
+{/* Drone Telemetry Cards (Outside the <svg> tag) */}
 <div
-style={{
-display: "grid",
-gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
-gap: "8px",
-marginTop: "12px",
-}}
+  style={{
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
+    gap: "8px",
+    marginTop: "12px",
+  }}
 >
-{drones.map((d) => (
-<div
-key={d.id}
-style={{
-backgroundColor: "#060b14",
-border: 1px solid ${d.color}55,
-borderRadius: "8px",
-padding: "8px 10px",
-fontSize: "12px",
-}}
->
-<div style={{ display: "flex", justifyContent: "space-between" }}>
-<strong style={{ color: d.color }}>{d.id}
-<span style={{ color: d.arrived ? "#10b981" : "#38bdf8" }}>
-{d.arrived ? "✅ Arrived" : "✈️ En Route"}
-
-
-<div style={{ color: "#94a3b8", marginTop: "4px" }}>
-Alt: {d.z.toFixed(1)}m | Dist: {d.distanceTraveled.toFixed(1)}m
-
-
-))}
-
-
-
-);
-}
+  {drones.map((d) => (
+    <div
+      key={d.id}
+      style={{
+        backgroundColor: "#060b14",
+        border: `1px solid ${d.color}55`,
+        borderRadius: "8px",
+        padding: "8px 10px",
+        fontSize: "12px",
+      }}
+    >
+      <div style={{ display: "flex", justifyContent: "space-between" }}>
+        <strong style={{ color: d.color }}>{d.id}</strong>
+        <span style={{ color: d.arrived ? "#10b981" : "#38bdf8" }}>
+          {d.arrived ? "Arrived" : "En Route"}
+        </span>
+      </div>
+      <div style={{ color: "#94a3b8", marginTop: "4px" }}>
+        Alt: {d.z.toFixed(1)}m · Dist: {d.distanceTraveled.toFixed(1)}m
+      </div>
+    </div>
+  ))}
+</div>
