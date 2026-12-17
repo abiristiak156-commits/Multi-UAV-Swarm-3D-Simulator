@@ -321,25 +321,24 @@ export default function MultiUavSwarmPage() {
             rx={rPx}
             ry={rPx * 0.5}
             fill="#991b1b"
-            fillOpacity={0.65}
-            stroke="#f87171"
-          />
-        </g>
-      );
-    })}
-    {/* Drone Projections & Altitude Drop Lines */}
-  const ground = projectIso(d.x, d.y, 0, yawDeg);
-  const goalPos = projectIso(d.goal.x, d.goal.y, d.goal.z, yawDeg);
-  const trailPts = d.trail
-    .map((pt) => {
-      const p = projectIso(pt.x, pt.y, pt.z, yawDeg);
-      return `${p.sx},${p.sy}`;
-    })
-    .join(" ");
+           </g>
+        );
+      })}
 
-  return (
-    <g key={d.id}>
-      {/* Optional Trail & Goal rendering can go here using trailPts & goalPos */}
+      {/* Drone Projections & Altitude Drop Lines */}
+      {drones.map((d) => {
+        const pos = projectIso(d.x, d.y, d.z, yawDeg);
+        const ground = projectIso(d.x, d.y, 0, yawDeg);
+        const goalPos = projectIso(d.goal.x, d.goal.y, d.goal.z, yawDeg);
+        const trailPts = d.trail
+          .map((pt) => {
+            const p = projectIso(pt.x, pt.y, pt.z, yawDeg);
+            return `${p.sx},${p.sy}`;
+          })
+          .join(" ");
+
+        return (
+          <g key={d.id}> 
       <path
         d={`M ${pos.sx} ${pos.sy} L ${ground.sx} ${ground.sy}`}
         stroke={d.color}
