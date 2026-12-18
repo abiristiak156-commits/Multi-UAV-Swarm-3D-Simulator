@@ -349,7 +349,6 @@ export default function MultiUavSwarmPage() {
                 strokeOpacity="0.7"
               />
             )}
-
             {/* Altitude Drop Line to Ground */}
             <line
               x1={pos.sx}
