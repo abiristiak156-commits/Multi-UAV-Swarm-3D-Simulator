@@ -337,18 +337,79 @@ export default function MultiUavSwarmPage() {
           .map((pt) => {
             const p = projectIso(pt.x, pt.y, pt.z, yawDeg);
             return `${p.sx},${p.sy}`;
-          })
-          .join(" ");
-
         return (
           <g key={d.id}>
-            <path
-        d={`M ${pos.sx} ${pos.sy} L ${ground.sx} ${ground.sy}`}
-        stroke={d.color}
-        strokeOpacity={0.28}
-        strokeDasharray="3 3"
-      />
-    </g>
+            {/* Drone Flight Trail */}
+            {trailPts && (
+              <polyline
+                points={trailPts}
+                fill="none"
+                stroke={d.color}
+                strokeWidth="2"
+                strokeOpacity="0.7"
+              />
+            )}
+
+            {/* Altitude Drop Line to Ground */}
+            <line
+              x1={pos.sx}
+              y1={pos.sy}
+              x2={ground.sx}
+              y2={ground.sy}
+              stroke={d.color}
+              strokeWidth="1"
+              strokeDasharray="3,3"
+              strokeOpacity="0.5"
+            />
+            <circle
+              cx={ground.sx}
+              cy={ground.sy}
+              r="2.5"
+              fill={d.color}
+              fillOpacity="0.5"
+            />
+
+            {/* Target Goal Marker & Path */}
+            <line
+              x1={pos.sx}
+              y1={pos.sy}
+              x2={goalPos.sx}
+              y2={goalPos.sy}
+              stroke={d.color}
+              strokeWidth="1"
+              strokeDasharray="2,4"
+              strokeOpacity="0.35"
+            />
+            <circle
+              cx={goalPos.sx}
+              cy={goalPos.sy}
+              r="4"
+              fill="none"
+              stroke={d.color}
+              strokeWidth="1.5"
+            />
+
+            {/* Active Drone Node & Label */}
+            <circle
+              cx={pos.sx}
+              cy={pos.sy}
+              r="5.5"
+              fill={d.color}
+              stroke="#ffffff"
+              strokeWidth="1.5"
+            />
+            <text
+              x={pos.sx + 8}
+              y={pos.sy - 6}
+              fill={d.color}
+              fontSize="10"
+              fontWeight="bold"
+            >
+              {d.id}
+            </text>
+          </g>
+        );
+      })}  
       );
       })}
       </svg>
