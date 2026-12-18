@@ -410,8 +410,8 @@ export default function MultiUavSwarmPage() {
           </g>
         );
       })}  
-      );
-      })}
+      
+      
       </svg>
       {/* Drone Telemetry Cards (Outside the <svg>) */}
       <div
